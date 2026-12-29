@@ -19,12 +19,12 @@ dialog{background:var(--paper);color:var(--ink);border:0;padding:28px;max-width:
 <main class="lesson"><div class="hero"><div id="photo" class="art"><img alt=""></div><div class="heroText"><small id="meta"></small><h1 id="title"></h1><div id="range" class="range"></div><div class="mobileProgress bar mob" id="mobilebar"></div></div></div>
 <article class="paper" id="paper"><div id="tabs"><button class="active">W skrócie</button><button>Rozwinięcie</button><button>Praktyka</button><button class="type" id="size" aria-label="Powiększ tekst">Aa</button></div><div id="copy"></div>
 <section id="videoBox" aria-labelledby="videoTitle"><small id="videoTitle">Wideo lekcji</small>
-<div id="guide"><p>Wybierz nagranie ze swojego urządzenia</p>Klipy IWS-01.mp4 – IWS-28.mp4 lub pełny film (2 godz. 4 min 59 s). Pliki pozostają na urządzeniu.</div>
+<div id="guide"><p>Wybierz nagranie ze swojego urządzenia</p>Wybierz folder z klipami IWS-01.mp4 – IWS-28.mp4 lub dodaj pełny film. Pliki nie są wysyłane na serwer.</div>
 <video controls playsinline preload="metadata" hidden id="player"></video>
 <div id="opis" aria-live="polite" hidden></div>
 <div class="vbar"><label>Prędkość<select id="speed"><option value="0.5">0,5×</option><option value="0.75">0,75×</option><option value="1">1×</option><option value="1.25">1,25×</option><option value="1.5">1,5×</option><option value="1.75">1,75×</option><option value="2">2×</option></select></label><label>Jakość<select id="quality" disabled><option>brak</option></select></label><label><span>Napisy <i id="subsNote"></i></span><select id="subs" disabled><option value="0">Wyłączone</option><option value="1">Polskie</option></select></label><label class="check"><input type="checkbox" id="ad" disabled><span>Audiodeskrypcja <i id="adNote"></i></span></label></div>
-<div class="row videoBtns"><input hidden type="file" id="pick" multiple accept="video/*,.vtt,.srt"><button id="load" class="primary"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></svg> Wybierz pliki</button><button id="sequence" class="outline" hidden>Cała sesja 17–22</button><a href="https://innerwarsaga.com/nagranie-szkolenia" target="_blank" rel="noopener">Strona szkolenia ↗</a></div>
-<div id="feedback" role="status"></div></section>
+<div class="row videoBtns"><input hidden type="file" id="pick" multiple accept="video/*,.vtt,.srt"><input hidden type="file" id="pickFolder" webkitdirectory multiple><button id="load" class="primary"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></svg> Wybierz pliki</button><button id="folder" class="outline">Wybierz folder klipów</button><button id="reconnect" class="outline" hidden>Przywróć dostęp do folderu</button><button id="sequence" class="outline" hidden>Cała sesja 17–22</button><a href="https://innerwarsaga.com/nagranie-szkolenia" target="_blank" rel="noopener">Strona szkolenia ↗</a></div>
+<div id="mediaCount" class="tiny" role="status"></div><div id="feedback" role="status"></div></section>
 <div class="action"><small>Praca własna · RebornAgain</small><h3 id="question"></h3><div class="row tagrow"><button class="primary" id="do">Rozpocznij ćwiczenie <svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></button><span class="tiny" id="mins">5 min</span></div></div>
 <div class="spread foot"><button id="done"></button><button id="next"></button></div></article></main></div>
 <section class="focus" id="focus" hidden><div class="art" id="land"><img alt=""></div><div class="area"><div><button id="back" class="quiet"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg> Wróć do lekcji</button><small id="fmeta" style="margin-top:24px"></small><h2 id="fq"></h2><p id="ft"></p><div id="fields" class="frm"></div><div class="spread" id="focusTools"><span class="save" role="status" id="saved"></span><button class="primary" id="finish">Zakończ pisanie <svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button></div></div>
@@ -116,16 +116,22 @@ $('subs').disabled=!hasSubs;$('subs').value=hasSubs&&prefs.subs?'1':'0';$('subsN
 $('ad').disabled=!(entry?.ad||hasAdText);$('ad').checked=!$('ad').disabled&&prefs.ad;$('adNote').textContent=$('ad').disabled?'brak pliku':''
 $('sequence').hidden=c.id<17||c.id>22||!lib.full;$('sequence').textContent=seq?'Tylko ten rozdział':'Cała sesja 17–22'
 $('videoTitle').textContent=(seq?'Sesja 17–22':'Wideo lekcji '+pad(c.id))+'  ·  '+mm(Math.round((last.end??FULL)-first.start))
-say(Object.keys(lib).length&&!set?'Brak klipu '+c.clip+'. Dodaj go lub pełny film.':'')
+updateMediaCount()
+say(!set||!q?'Nie wczytano nagrania dla lekcji '+pad(c.id)+'. Wybierz '+c.clip+' lub folder z klipami.':'Wczytywanie nagrania…')
 if(!set||!q)return
 from=single?0:first.start;to=single?null:last.end;ended=false
 let file=set[q]
-vid.onerror=()=>say('Nie można odtworzyć pliku w tej przeglądarce. Sprawdź format.')
+vid.onerror=()=>{
+if(token!==run)return
+vid.hidden=true;$('guide').hidden=false
+say('Nie można odtworzyć '+(typeof file==='string'?'nagrania':file.name)+'. Kod błędu: '+(vid.error?.code||'nieznany')+'. Sprawdź dostęp do pliku i kodek (zalecany MP4 H.264/AAC).')
+}
 vid.onloadedmetadata=()=>{
 let len=vid.duration,expected=single?((last.end??FULL)-first.start):FULL
-if(!isFinite(len)||Math.abs(len-expected)>3){delete set[q];unload();say('Niezgodna długość. Oczekiwano około '+stamp(expected)+'. Sprawdź wersję nagrania.');return}
-to=to??len;vid.currentTime=from+(resume?.at||0);vid.playbackRate=prefs.rate;vid.hidden=false;$('guide').hidden=true
-say(typeof file==='string'?'':(single?'Klip z urządzenia':'Pełny film z urządzenia')+' · '+file.name)
+if(token!==run)return
+if(!Number.isFinite(len)||len<=0||(!single&&(Math.abs(len-FULL)>30||from>=len))){vid.hidden=true;$('guide').hidden=false;say('Nieprawidłowa długość nagrania ('+mm(Math.round(len||0))+'). Dla pełnego filmu oczekiwano '+mm(FULL)+'. Wybierz właściwy plik.');return}
+to=Math.min(to??len,len);vid.currentTime=Math.min(Math.max(from,from+(resume?.at||0)),Math.max(from,to-.04));vid.playbackRate=prefs.rate;vid.hidden=false;$('guide').hidden=true
+say((typeof file==='string'?'Nagranie z serwera':(single?'Klip z urządzenia':'Pełny film z urządzenia')+' · '+file.name)+(Math.abs(len-expected)>3?' · Uwaga: długość '+mm(Math.round(len))+' różni się od oczekiwanej '+mm(Math.round(expected))+'.':''))
 vid.onseeking=()=>{quiet();if(vid.currentTime<from-.025)vid.currentTime=from;if(vid.currentTime>to+.02){vid.pause();ended=true;vid.currentTime=Math.max(from,to-.04)}}
 vid.ontimeupdate=()=>{if(!vid.paused&&vid.currentTime>=to){vid.pause();ended=true;vid.currentTime=to-.04}}
 vid.onplay=()=>{quiet();if(ended||vid.currentTime>=to-.05||vid.currentTime<from)vid.currentTime=from;ended=false;cancelAnimationFrame(edgeFrame);stopAtEnd()}
@@ -145,18 +151,103 @@ vid.textTracks.onchange=()=>{if(vid.hidden||!capTrack.cues?.length)return;prefs.
 $('ad').onchange=e=>{let state=vid.hidden?null:{at:vid.currentTime-from,play:!vid.paused||!!voice};prefs.ad=e.target.checked;keepPrefs();video(seq,state)}
 $('sequence').onclick=()=>video(!seq)
 $('load').onclick=()=>$('pick').click()
-// Nazwy: IWS-05.mp4, IWS-05_720p.mp4, IWS-05_AD.mp4, IWS-05.vtt lub .srt, IWS-05.ad.vtt. Inna nazwa oznacza pełny film.
-$('pick').onchange=e=>{
-for(let file of e.target.files){
-let m=file.name.match(/^(.*?)\.(mp4|m4v|webm|vtt|srt)$/i);if(!m)continue
-let [,stem,ext]=m,text=/vtt|srt/i.test(ext),opis=text&&/(\.ad|_opisy)$/i.test(stem);stem=stem.replace(/(\.ad|_opisy|\.pl)$/i,'')
-let q=stem.match(/_(\d{3,4}p)$/i);if(q)stem=stem.slice(0,-q[0].length)
-let ad=/_AD$/i.test(stem);if(ad)stem=stem.slice(0,-3)
-let n=stem.match(/^IWS-(\d{2})$/i),key=n&&D[+n[1]-1]?+n[1]:'full',entry=lib[key]||={}
-if(text)entry[opis?'opis':'sub']=file;else(entry[ad?'ad':'video']||={})[q?q[1].toLowerCase():ORIG]=file}
-e.target.value='';video(seq)}
-// Nagrania umieszczone na serwerze opisuje media.json obok strony.
-fetch('media.json').then(r=>r.ok?r.json():null).then(m=>{if(!m)return;for(let [k,v] of Object.entries(m.clips||{}))lib[k]=v;if(m.full)lib.full=m.full;if(Object.keys(lib).length)video(seq)}).catch(()=>{})
+// Lokalne nagrania nie są wysyłane ani kopiowane do IndexedDB.
+function updateMediaCount(){
+const count=D.filter(x=>Object.keys(lib[x.id]?.video||{}).length).length
+$('mediaCount').textContent=count||lib.full?.video?'Dostępne klipy: '+count+'/28'+(lib.full?.video?' · pełny film dostępny':''):'Brak podłączonych nagrań.'
+}
+function parseFile(file){
+const m=file.name.match(/^(.*?)\.(mp4|m4v|webm|mov|vtt|srt)$/i)
+if(!m)return null
+let [,stem,ext]=m,text=/vtt|srt/i.test(ext),opis=text&&/(\.ad|_opisy)$/i.test(stem)
+stem=stem.replace(/(\.ad|_opisy|\.pl)$/i,'')
+let q=stem.match(/[_ -](\d{3,4}p)$/i);if(q)stem=stem.slice(0,-q[0].length)
+let ad=/[_ -]AD$/i.test(stem);if(ad)stem=stem.slice(0,-3)
+// Akceptujemy np. IWS-05, IWS_5, IWS-05 - Wnioski oraz kopię IWS-05 (1).
+let n=stem.match(/^IWS[\s_-]*(\d{1,2})(?=$|[\s_.(-])/i)
+if(n&&!D[+n[1]-1])return null
+return {key:n?+n[1]:'full',text,opis,ad,q:q?q[1].toLowerCase():ORIG}
+}
+function durationOf(file){
+return new Promise(resolve=>{
+const v=document.createElement('video'),src=URL.createObjectURL(file)
+let timer;const done=n=>{clearTimeout(timer);v.onloadedmetadata=v.onerror=null;v.removeAttribute('src');v.load();URL.revokeObjectURL(src);resolve(n)}
+v.preload='metadata';v.onloadedmetadata=()=>done(v.duration);v.onerror=()=>done(NaN);timer=setTimeout(()=>done(NaN),10000);v.src=src
+})
+}
+async function addFiles(files){
+let added=0,ignored=[],lesson=c
+for(let file of files){
+let spec=parseFile(file);if(!spec)continue
+if(spec.key==='full'&&!spec.text){
+const duration=await durationOf(file)
+if(Math.abs(duration-FULL)<=30)spec.key='full'
+else if(Math.abs(duration-((lesson.end??FULL)-lesson.start))<=5)spec.key=lesson.id
+else{ignored.push(file.name);continue}
+}
+let entry=lib[spec.key]||={}
+if(spec.text)entry[spec.opis?'opis':'sub']=file
+else(entry[spec.ad?'ad':'video']||={})[spec.q]=file
+added++
+}
+video(seq)
+if(ignored.length||!added){
+const msg=ignored.length?'Nie przypisano '+ignored.length+' plików o nierozpoznanej nazwie lub długości: '+ignored.slice(0,3).join(', ')+'. Nazwij klipy IWS-01.mp4 – IWS-28.mp4.':'Nie znaleziono pasujących plików w wybranym miejscu.'
+$('mediaCount').textContent+=' '+msg
+}
+}
+$('pick').onchange=async e=>{let files=[...e.target.files];e.target.value='';if(files.length)await addFiles(files)}
+$('pickFolder').onchange=async e=>{let files=[...e.target.files];e.target.value='';if(files.length)await addFiles(files)}
+let folderHandle
+function handleDB(){
+return new Promise((resolve,reject)=>{
+const req=indexedDB.open('RebornAgain_media',1)
+req.onupgradeneeded=()=>req.result.createObjectStore('settings')
+req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)
+})
+}
+async function savedFolder(handle){
+let store=await handleDB()
+try{return await new Promise((resolve,reject)=>{
+let tx=store.transaction('settings',handle?'readwrite':'readonly')
+let req=handle?tx.objectStore('settings').put(handle,'folder'):tx.objectStore('settings').get('folder')
+tx.oncomplete=()=>resolve(req.result);tx.onerror=tx.onabort=()=>reject(tx.error)
+})}finally{store.close()}
+}
+async function scanFolder(handle){
+let files=[];for await(let item of handle.values())if(item.kind==='file'){try{files.push(await item.getFile())}catch{}}
+await addFiles(files);$('reconnect').hidden=true
+}
+$('folder').onclick=async()=>{
+if(!window.showDirectoryPicker){$('pickFolder').click();return}
+try{
+folderHandle=await window.showDirectoryPicker({mode:'read'})
+await scanFolder(folderHandle)
+try{await savedFolder(folderHandle)}catch{}
+}catch(e){if(e.name!=='AbortError'){$('pickFolder').click()}}
+}
+$('reconnect').onclick=async()=>{
+try{
+if(await folderHandle.requestPermission({mode:'read'})==='granted')await scanFolder(folderHandle)
+else say('Nie udzielono dostępu do folderu. Wybierz go ponownie.')
+}catch{say('Folder jest niedostępny. Wybierz go ponownie.')}
+}
+async function restoreFolder(){
+try{
+folderHandle=await savedFolder()
+if(!folderHandle)return
+if(await folderHandle.queryPermission({mode:'read'})==='granted')await scanFolder(folderHandle)
+else $('reconnect').hidden=false
+}catch{}
+}
+// Nagrania serwerowe są opcjonalne. Nigdy nie zastępują ręcznie wybranych plików.
+fetch('media.json').then(r=>r.ok?r.json():null).then(m=>{
+if(!m)return
+for(let [k,v] of Object.entries(m.clips||{}))lib[k]??=v
+if(m.full)lib.full??=m.full
+if(Object.keys(lib).length)video(seq)
+}).catch(()=>{})
+restoreFolder()
 const g=$('sand').getContext('2d'),pi=Math.PI,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
 let total=300000,left=total,running=false,turning=false,until=0,t0=0,display=0,raf
 function pause(){if(running)left=Math.max(0,until-Date.now());turning=running=false;render()}

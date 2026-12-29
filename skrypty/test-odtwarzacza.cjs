@@ -1,0 +1,36 @@
+const {readFileSync}=require('node:fs')
+const {runInNewContext}=require('node:vm')
+const assert=require('node:assert/strict')
+const html=readFileSync(require('node:path').join(__dirname,'../docs/index.html'),'utf8')
+const script=html.match(/<script>([\s\S]*?)<\/script>/)[1]
+new Function(script)
+const D=JSON.parse(script.slice(script.indexOf('const D=')+8,script.indexOf('],arts=',script.indexOf('const D='))+1))
+const funcs=script.slice(script.indexOf('function updateMediaCount'),script.indexOf("$('pick').onchange"))
+const fields={mediaCount:{textContent:''}}
+let called=0
+const ctx={D,FULL:7499,ORIG:'Oryginał',lib:{},c:D[4],seq:false,$:id=>fields[id],video:()=>{called++;ctx.updateMediaCount()},document:{},URL:{}}
+runInNewContext(funcs,ctx)
+ctx.durationOf=async file=>file.duration
+const file=(name,duration)=>({name,duration})
+;(async()=>{
+let clip=ctx.parseFile(file('IWS-05.mp4'));assert.equal(clip.key,5);assert.equal(clip.q,'Oryginał')
+assert.equal(ctx.parseFile(file('IWS_6 - test.mp4')).key,6)
+assert.equal(ctx.parseFile(file('IWS-05_720p.mp4')).q,'720p')
+assert.equal(ctx.parseFile(file('IWS-05_AD.mp4')).ad,true)
+assert.equal(ctx.parseFile(file('IWS-05.ad.vtt')).opis,true)
+assert.equal(ctx.parseFile(file('IWS-29.mp4')),null)
+await ctx.addFiles([file('IWS-05.mp4',4),file('IWS_6 - test.mp4',303),file('IWS-05_720p.mp4',253)])
+assert.equal(ctx.lib[5].video['Oryginał'].duration,4)
+assert.equal(ctx.lib[5].video['720p'].duration,253)
+assert.equal(ctx.lib[6].video['Oryginał'].name,'IWS_6 - test.mp4')
+assert.match(fields.mediaCount.textContent,/2\/28/)
+await ctx.addFiles([file('pełne szkolenie.mp4',7499)])
+assert.equal(ctx.lib.full.video['Oryginał'].duration,7499)
+await ctx.addFiles([file('dowolna nazwa.mp4',253)])
+assert.equal(ctx.lib[5].video['Oryginał'].name,'dowolna nazwa.mp4')
+await ctx.addFiles([file('inne.mp4',42)])
+assert.match(fields.mediaCount.textContent,/Nie przypisano/)
+assert.equal(ctx.lib.full.video['Oryginał'].duration,7499)
+assert.equal(called,4)
+console.log('PASS: składnia, rozpoznawanie nazw, warianty, przypisanie plików, pełny film, odrzucenie niepasującego pliku i licznik.')
+})().catch(e=>{console.error(e);process.exit(1)})

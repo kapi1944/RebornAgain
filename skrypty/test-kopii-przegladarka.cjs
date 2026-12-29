@@ -201,6 +201,28 @@ async function testuj(profil, adres) {
   await podglad(JSON.stringify({ version: 1, course: kopia.course, ...miejscowy.dane, playback: {} }));
   await potwierdz(/Przywrócono/);
   await sprawdzPoOdswiezeniu(miejscowy);
+
+  // Po zamknięciu drugiej karty jej nowszych wpisów nie wolno po cichu zastąpić.
+  const nowsza = await profil.newPage();
+  await otworz(nowsza);
+  await nowsza.click('#next');
+  const aktualny = await stan(nowsza);
+  await nowsza.close();
+  sprawdz.notEqual(aktualny.dane.current, miejscowy.dane.current);
+  await podglad(tekst);
+  await potwierdz(/innej karcie/);
+  const pytanie = karta.waitForEvent('dialog');
+  const eksport = karta.click('#export');
+  const ostrzezenie = await pytanie;
+  sprawdz.match(ostrzezenie.message(), /kopię ratunkową/);
+  await ostrzezenie.dismiss();
+  await eksport;
+  await karta.keyboard.press('Escape');
+  await karta.click('#learnB');
+  await karta.fill('#taskText', 'Zadanie z nieaktualnej karty');
+  await karta.click('#addTask');
+  await karta.locator('#learnDash [role="alert"]').filter({ hasText: /Nie zapisano zmian/ }).waitFor();
+  sprawdz.deepEqual(await stan(karta), aktualny);
   sprawdz.deepEqual(bledy, []);
 }
 

@@ -18,3 +18,17 @@ node skrypty/test-odtwarzacza-pro.cjs
 ```
 
 Testy node sprawdzają logikę importu i postępu; fizyczne odtwarzanie, napisy, tryb kinowy, PiP i przywracanie uprawnień folderu należy zweryfikować w przeglądarce z rzeczywistymi klipami.
+
+## Etap 04 — Moja nauka
+
+Dashboard jest dostępny z górnej nawigacji. Pokazuje cztery niezależne wskaźniki: obejrzane lekcje, ukończone ćwiczenia, samodzielnie zaznaczone zrozumienie i wdrożenie. Odtwarzacz PRO nadal liczy faktycznie odtworzone przedziały.
+
+- Rekomendacja lokalna (bez AI): najpierw powtórki, następnie bieżąca/następna lekcja lub ćwiczenie.
+- Krótkie sesje 5/10/15/25 min z celem, orientacyjnym odliczaniem i ręcznym potwierdzeniem wykonania. Czas odliczania to czas kalendarzowy od startu, a nie zmierzony czas skupienia.
+- Powtórki z przypominaniem własnymi słowami przed odkryciem podsumowania; samodzielna ocena i harmonogram 1/3/7/14/30 dni (ponowna próba następnego dnia).
+- Zadania: można utworzyć konkretne działanie z lekcji, edytować treść przed dodaniem oraz oznaczać wykonanie niezależnie od wdrożenia całej lekcji.
+- Dane są dodawane do istniejącego stanu IndexedDB i eksportu dziennika; brak backendu, synchronizacji z Ogarniaczem czy automatycznej oceny wiedzy.
+
+```sh
+node skrypty/test-nauki.cjs
+```

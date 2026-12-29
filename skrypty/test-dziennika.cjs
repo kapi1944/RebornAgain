@@ -40,5 +40,5 @@ J.removeEntry(model,'n1');assert.equal(J.state(model).entries.length,0);assert.e
 const html=fs.readFileSync(require('node:path').join(__dirname,'../docs/index.html'),'utf8');
 new Function(html.match(/<script>([\s\S]*?)<\/script>/)[1]);
 for(const id of ['exerciseExtra','exInsight','exAction','exDue','exResult','completeExercise','skipExercise','newEntry','entryBody','journalSearch','journalKind','journalLesson','exportMd'])assert.equal((html.match(new RegExp('id="'+id+'"','g'))||[]).length,1,id);
-assert.ok(html.includes('src="journal.js"'));assert.ok(html.includes('...model,playback:proData'));
+assert.ok(html.includes('src="journal.js"'));assert.ok(html.includes('RebornBackup.create(model,proData)'));
 console.log('PASS dziennik: zgodność wcześniejszych danych, ćwiczenia, plan, zadania bez duplikatów, wpisy, edycja, filtry, terminy i eksport.');

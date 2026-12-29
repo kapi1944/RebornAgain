@@ -27,5 +27,5 @@ const source=fs.readFileSync(require('node:path').join(__dirname,'../docs/index.
 new Function(source.match(/<script>([\s\S]*?)<\/script>/)[1]);
 for(const id of ['learnDash','learnB','learnMetrics','understood','applied','taskText','sessionBadge','focusSessionBadge','startSession','finishSession','recallPanel'])assert.equal((source.match(new RegExp('id="'+id+'"','g'))||[]).length,1,id);
 assert.ok(source.includes('src="learning.js"'));
-assert.ok(source.includes('playback:proData'));
+assert.ok(source.includes('RebornBackup.create(model,proData)'));
 console.log('PASS nauka: migracja stanu, niezależne metryki, rekomendacja, daty powtórek, sesje, trwałość danych i identyfikatory UI.');

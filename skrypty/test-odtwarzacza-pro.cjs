@@ -1,0 +1,47 @@
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const {runInNewContext}=require('node:vm');
+const P=require('../docs/player-pro.js');
+const data={};
+const parts=[{id:17,start:100,end:120},{id:18,start:120,end:140}];
+P.sample(data,parts,100,110);
+assert.equal(P.ratio(data[17],20),.5);
+P.sample(data,parts,105,115); // rewatch: union, not double counted
+assert.equal(P.ratio(data[17],20),.75);
+P.sample(data,parts,115,125); // sequence boundary
+assert.equal(P.ratio(data[17],20),1);
+assert.equal(P.ratio(data[18],20),.25);
+assert.equal(P.partAt(parts,120).id,18);
+assert.equal(P.partAt(parts,140).id,18);
+assert.equal(P.partAt(parts,141),null);
+data[17].position=13;
+assert.equal(P.saneResume(data[17],20),13);
+data[17].position=19.9;
+assert.equal(P.saneResume(data[17],20),0);
+assert.deepEqual(P.mergeRanges([[0,1],[4,5]],1,4),[[0,5]]);
+assert.equal(P.ratio({ranges:[[0,100]]},20),1);
+assert.equal(P.formatTime(3661),'1:01:01');
+const source=fs.readFileSync(require('node:path').join(__dirname,'../docs/index.html'),'utf8');
+const script=source.match(/<script>([\s\S]*?)<\/script>/)[1];
+new Function(script);
+assert.ok(source.includes('src="player-pro.js"'));
+assert.ok(script.includes("playback:proData"));
+// Run the actual event sampling block against a deterministic media clock.
+const fields={watchProgress:{},watchLabel:{},watchTime:{}};
+let clock=0,lists=0,saves=0;
+const ctx={PRO:P,proData:{},activeMedia:{parts:[{id:1,start:0,end:100}]},previousSample:null,lastSave:0,lastTranscriptCue:null,transcriptRows:[],prefs:{autoWatched:true},vid:{hidden:false,paused:false,seeking:false,currentTime:0,playbackRate:1},from:0,to:100,performance:{now:()=>clock},$:(id)=>fields[id],savePro:()=>saves++,list:()=>lists++,proRecord:id=>P.record(ctx.proData,id),fmt:P.formatTime};
+runInNewContext(script.slice(script.indexOf('function currentPart()'),script.indexOf('function leaveCinema()')),ctx);
+ctx.rememberPlayback();
+clock=1000;ctx.vid.currentTime=1;ctx.rememberPlayback();
+assert.equal(P.ratio(ctx.proData[1],100),.01);
+clock=1200;ctx.vid.currentTime=92;ctx.vid.seeking=true;ctx.rememberPlayback();
+assert.equal(P.ratio(ctx.proData[1],100),.01,'seeking must not count as watching');
+assert.equal(ctx.proData[1].position,92);
+ctx.vid.seeking=false;ctx.rememberPlayback();clock=2200;ctx.vid.currentTime=93;ctx.rememberPlayback();
+assert.equal(P.ratio(ctx.proData[1],100),.02);
+ctx.proData[1].ranges=[[0,89],[92,93]];
+clock=3200;ctx.vid.currentTime=94;ctx.rememberPlayback();
+assert.equal(ctx.proData[1].watched,true);
+assert.ok(lists>0);
+assert.ok(saves>0);
+console.log('PASS PRO: union watched intervals, seek exclusion, sequence boundaries, resume, saved position, automatic watched threshold and syntax.');

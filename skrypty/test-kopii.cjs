@@ -1,0 +1,10 @@
+const assert=require('node:assert/strict');
+const B=require('../docs/backup.js');
+const model={current:2,done:[1],notes:{1:'Moja odpowiedź'},form:{0:'Dawny wpis'},checks:[true,false],learning:{lessons:{1:{understood:true,applied:false,review:{step:0,due:'2026-12-30',last:null}}},tasks:[{id:'t',lesson:1,text:'Krok',done:false}],sessions:[],minutes:10,active:null},journal:{exercises:{1:{insight:'Wniosek',action:'',due:'',result:'',updated:1,skipped:false}},entries:[{id:'n',title:'Tytuł',body:'Prywatna treść',lesson:1,tags:['test'],created:1,updated:2}]}};
+const playback={1:{position:12,ranges:[[0,12]],notes:[{id:'p',at:10,text:'Notatka'}],watched:false}};
+const text=B.create(model,playback,new Date('2026-12-29T12:00:00Z'));
+assert.deepEqual(B.parse(text),{model,playback,sourceVersion:2});
+assert.deepEqual(B.parse(JSON.stringify({version:1,course:'IWS-2026',...model,playback})),{model,playback,sourceVersion:1});
+for(const bad of ['{',JSON.stringify({version:3,course:'IWS-2026'}),JSON.stringify({version:2,course:'x',model,playback}),JSON.stringify({version:2,course:'IWS-2026',model}),JSON.stringify({version:2,course:'IWS-2026',model:{...model,done:'1'},playback}),JSON.stringify({version:2,course:'IWS-2026',model,playback:{1:{position:0,ranges:[[2,1]],notes:[]}}})])assert.throws(()=>B.parse(bad));
+assert.throws(()=>B.parse(' '.repeat(20*1024*1024+1)),/zbyt duży/);
+console.log('PASS kopie: format v1 i v2, pełny cykl, niepoprawne i niekompletne dane.');

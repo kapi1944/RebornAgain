@@ -15,7 +15,7 @@
     const all=[...ranges,[start,end]].sort((a,b)=>a[0]-b[0]),out=[];
     for(const range of all){
       const last=out.at(-1);
-      if(last&&range[0]<=last[1]+.05)last[1]=Math.max(last[1],range[1]);
+      if(last&&range[0]<=last[1])last[1]=Math.max(last[1],range[1]);
       else out.push([...range]);
     }
     return out;

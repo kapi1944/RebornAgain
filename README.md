@@ -32,3 +32,14 @@ Dashboard jest dostępny z górnej nawigacji. Pokazuje cztery niezależne wskaź
 ```sh
 node skrypty/test-nauki.cjs
 ```
+
+## Etap 05 — Ćwiczenia i dziennik
+
+- Każda lekcja zachowuje dotychczasowe pytanie i odpowiedzi. Opcjonalny plan wdrożenia obejmuje wniosek, konkretny krok, termin sprawdzenia i rezultat. Ukończenie ćwiczenia jest ręczne; możliwe jest pominięcie na później.
+- Krok można przenieść do zadań w Mojej nauce (identyczne zadanie z tej samej lekcji nie jest dublowane). Terminy sprawdzenia bez wpisanego rezultatu pojawiają się w dashboardzie.
+- Dziennik łączy ćwiczenia, prywatne wpisy, notatki wideo i zadania. Wpisy własne mają tytuł, treść, opcjonalną lekcję i tagi; są edytowalne i usuwalne. Filtry działają na wszystkich typach.
+- Eksport JSON zawiera dotychczasowy stan i nowe wpisy; eksport Markdown udostępnia czytelny dziennik. Dane pozostają w tej samej bazie IndexedDB / pamięci lokalnej. Nie dodano importu kopii ani synchronizacji.
+
+```sh
+node skrypty/test-dziennika.cjs
+```

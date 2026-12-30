@@ -45,7 +45,8 @@
     const j=state(model),out=[];
     for(const x of chapters){
       const e=j.exercises[x.id],body=exerciseBody(model,x.id,prompts);
-      if(body||e?.skipped)out.push({id:'exercise-'+x.id,kind:'exercise',lesson:x.id,title:x.short,body:body||'Ćwiczenie pominięte.',updated:e?.updated||0,due:e?.due||'',result:e?.result||'',done:model.done.includes(x.id),skipped:!!e?.skipped});
+      const ukonczone=model.done.includes(x.id);
+      if(body||e?.skipped||ukonczone)out.push({id:'exercise-'+x.id,kind:'exercise',lesson:x.id,title:x.short,body:body||(ukonczone?'Ukończono bez zapisanej odpowiedzi.':'Ćwiczenie pominięte.'),updated:e?.updated||0,due:e?.due||'',result:e?.result||'',done:ukonczone,skipped:!ukonczone&&!!e?.skipped});
       for(const [i,n] of (playback[x.id]?.notes||[]).entries())out.push({id:'video-'+x.id+'-'+(n.id??i),kind:'video',lesson:x.id,title:x.short,body:trim(n.text)||'Zakładka',at:n.at,updated:0});
     }
     for(const e of j.entries)out.push({...e,kind:'note'});

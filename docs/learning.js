@@ -40,14 +40,15 @@
       applied:chapters.filter(x=>s.lessons[x.id]?.applied).length,
       exercises:chapters.filter(x=>done.includes(x.id)).length};
   }
-  function recommend(s,chapters,playback,current,now=Date.now()){
+  function recommend(s,chapters,playback,current,now=Date.now(),ukonczone,pominiete=[]){
     const d=due(s,now).find(id=>chapters.some(x=>x.id===id));if(d)return {id:d,kind:'review'};
     const selected=chapters.find(x=>x.id===current);
     if(selected&&!playback[current]?.watched)return {id:current,kind:'watch'};
-    if(selected&&!s.lessons[current]?.understood)return {id:current,kind:'practice'};
+    const wymagaCwiczenia=numer=>!pominiete.includes(numer)&&(!s.lessons[numer]?.understood||(ukonczone&&!ukonczone.includes(numer)));
+    if(selected&&wymagaCwiczenia(current))return {id:current,kind:'practice'};
     const next=chapters.find(x=>!playback[x.id]?.watched);if(next)return {id:next.id,kind:'watch'};
-    const practice=chapters.find(x=>!s.lessons[x.id]?.understood);if(practice)return {id:practice.id,kind:'practice'};
-    const apply=chapters.find(x=>!s.lessons[x.id]?.applied);return apply?{id:apply.id,kind:'practice'}:null;
+    const practice=chapters.find(x=>wymagaCwiczenia(x.id));if(practice)return {id:practice.id,kind:'practice'};
+    const apply=chapters.find(x=>!pominiete.includes(x.id)&&!s.lessons[x.id]?.applied);return apply?{id:apply.id,kind:'practice'}:null;
   }
   function begin(s,plan,minutes,now=Date.now()){
     if(s.active)return s.active;

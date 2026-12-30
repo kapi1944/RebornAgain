@@ -25,7 +25,7 @@ const source=fs.readFileSync(require('node:path').join(__dirname,'../docs/index.
 const script=source.match(/<script>([\s\S]*?)<\/script>/)[1];
 new Function(script);
 assert.ok(source.includes('src="player-pro.js"'));
-assert.ok(script.includes("playback:proData"));
+assert.ok(script.includes('RebornBackup.create(model,proData)'));
 // Run the actual event sampling block against a deterministic media clock.
 const fields={watchProgress:{},watchLabel:{},watchTime:{}};
 let clock=0,lists=0,saves=0;

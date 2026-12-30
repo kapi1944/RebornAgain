@@ -38,8 +38,30 @@ node skrypty/test-nauki.cjs
 - Każda lekcja zachowuje dotychczasowe pytanie i odpowiedzi. Opcjonalny plan wdrożenia obejmuje wniosek, konkretny krok, termin sprawdzenia i rezultat. Ukończenie ćwiczenia jest ręczne; możliwe jest pominięcie na później.
 - Krok można przenieść do zadań w Mojej nauce (identyczne zadanie z tej samej lekcji nie jest dublowane). Terminy sprawdzenia bez wpisanego rezultatu pojawiają się w dashboardzie.
 - Dziennik łączy ćwiczenia, prywatne wpisy, notatki wideo i zadania. Wpisy własne mają tytuł, treść, opcjonalną lekcję i tagi; są edytowalne i usuwalne. Filtry działają na wszystkich typach.
-- Eksport JSON zawiera dotychczasowy stan i nowe wpisy; eksport Markdown udostępnia czytelny dziennik. Dane pozostają w tej samej bazie IndexedDB / pamięci lokalnej. Nie dodano importu kopii ani synchronizacji.
+- Eksport Markdown udostępnia czytelny dziennik. Kopia JSON obejmuje również naukę i odtwarzanie. Dane pozostają lokalne.
 
 ```sh
 node skrypty/test-dziennika.cjs
 ```
+
+## Etap 06 — kopia i przywracanie danych
+
+1. Zapisz edytowany wpis. Otwórz **Dziennik → Kopie danych kursu → Eksportuj do JSON**. Sprawdź pobrany plik. Zawiera prywatne odpowiedzi i dziennik w jawnym tekście. Przechowuj go poza publicznym repozytorium.
+2. Na urządzeniu docelowym zamknij pozostałe karty RebornAgain, także ze starszą wersją. Zrób osobną kopię bieżących danych. W tym samym panelu wybierz plik JSON (do 20 MiB). Porównaj stan przed zmianą i po niej. **Anuluj** pozostawia dane bez zmian.
+3. Zaznacz zgodę i wybierz **Przywróć i zastąp dane**. Po komunikacie o sukcesie sprawdź wpisy i lekcję. W razie pomyłki przywróć poprzednią kopię. Nagrania podłącz osobno.
+
+Kopia v2 zastępuje postęp kursu, odpowiedzi, formularz, plany, dziennik, zadania, sesje, powtórki, obejrzane przedziały, pozycje i notatki wideo. Starsze eksporty v1 zachowują sekcje, których jeszcze nie obejmowały. Podgląd pokazuje wyjątki. Plik nie przenosi ustawień odtwarzacza, filmów, dostępu do folderu ani niezapisanych szkiców. Markdown służy wyłącznie do czytania.
+
+Przywracanie wymaga dostępu do IndexedDB, localStorage i [Web Locks](https://developer.mozilla.org/en-US/docs/Web/API/Web_Locks_API) (HTTPS lub localhost). Otwarta druga karta tej wersji blokuje przywracanie. Przy konflikcie można pobrać kopię ratunkową stanu bieżącej karty. Zachowaj ją oddzielnie i odśwież stronę przed dalszymi zmianami.
+
+Zapis do dwóch magazynów nie jest atomowy. Przed zmianą odtwarzacza aplikacja zapisuje poprzednią wartość w IndexedDB. Zatwierdzenie kursu usuwa ją w tej samej transakcji. Po przerwaniu operacji otwórz stronę ponownie. Jeśli cofnięcie się nie uda, przywróć dostęp do pamięci lub zwolnij miejsce i odśwież stronę. Nie usuwaj danych witryny.
+
+### Testy kopii
+
+```sh
+node skrypty/test-kopii.cjs
+node skrypty/test-kopii-przegladarka.cjs docs chrome
+node skrypty/test-kopii-przegladarka.cjs docs msedge
+```
+
+Test przeglądarkowy wymaga pakietu `playwright` dostępnego dla Node i wskazanej przeglądarki. Używa izolowanego profilu, przykładowych danych i tymczasowego serwera na 127.0.0.1.

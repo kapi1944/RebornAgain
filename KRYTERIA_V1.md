@@ -1,6 +1,6 @@
 # Kryteria wydania i wycofania V1
 
-To scenariusze odbioru z [planu wdrożeń](PLAN_WDROZEN.md). Wersje v1 i v2 pliku kopii są niezależne od wersji aplikacji. Brak wdrożenia, decyzji lub urządzenia oznacza **blokadę** danego sprawdzenia. Żaden z poniższych punktów nie potwierdza jeszcze gotowości do publikacji.
+To scenariusze odbioru z [planu wdrożeń](PLAN_WDROZEN.md). Wersje v1 i v2 pliku kopii są niezależne od wersji aplikacji. Brak wdrożenia, decyzji lub urządzenia oznacza **blokadę** danego sprawdzenia. Wybór [wariantu hostingu i ochrony dostępu](WARIANTY_08_09.md) pozostaje otwarty.
 
 ## Jak odnotować wynik
 
@@ -19,7 +19,7 @@ Dla tego samego identyfikatora wersji zapisz datę, system, urządzenie, wersję
 | 06 · Odmowa zapisu | Sprawdź uszkodzony JSON, brak wymaganej sekcji, obcy kurs, nieobsługiwaną wersję, przekroczenie limitu pliku, drugą kartę, brak miejsca w localStorage oraz przerwanie zapisu IndexedDB i zamknięcie karty między zapisami. Po odświeżeniu oba magazyny zawierają poprzednie dane. Jeśli odzyskanie się nie powiedzie, dalszy zapis pozostaje zablokowany. Użytkownik widzi przyczynę i może ponowić próbę. |
 | 07 · Kurs | Dla każdej lekcji 01–28 porównaj numer, tytuł, zakres, klip, treść, ćwiczenie i zapamiętany postęp. Odsłuchaj obie granice 09 i 13 w porównaniu z pełnym filmem. Sprawdź pięć odpowiedzi 06, trzy pola wyboru 09, ciągłość 17–22 w pełnym filmie, pominięcie do 23 i powrót z 28 na początek. Zweryfikuj wyszukiwanie, powiązania, pisanie z minutnikiem i bez niego. Uzgodnij zakres narzędzi, programu wdrożeniowego i opcjonalnej grywalizacji z MASTER PLANEM. |
 | 07 · Dostępność | Przejdź kurs, zapis i import klawiaturą oraz dotykiem. Sprawdź czytnik ekranu, widoczny fokus, zamykanie okien i powrót fokusu, komunikaty błędów, powiększenie 200%, obrót telefonu i klawiaturę ekranową. Wszystkie istotne przyciski i treści pozostają osiągalne. |
-| 08 · Zdalne wideo | Po potwierdzeniu praw, hostingu, kontroli dostępu i kosztów odtwórz i wznów materiał na drugim urządzeniu przy wyłączonym domowym komputerze. Utrata sieci i wygaśnięcie dostępu pozostawiają postęp. Osoba bez uprawnień nie odtworzy materiału także z udostępnionego odnośnika. W publicznej wersji nie ma MP4 ani prywatnych danych. |
+| 08 · Zdalne wideo | Po potwierdzeniu praw, hostingu, kontroli dostępu i kosztów odtwórz i wznów materiał na drugim urządzeniu przy wyłączonym domowym komputerze. Utrata sieci i wygaśnięcie dostępu pozostawiają postęp. Sprawdź odmowę wydania linku osobie bez uprawnień oraz rzeczywisty czas działania skopiowanego linku po wylogowaniu. Porównaj z uzgodnionym limitem, uwzględniając pamięć podręczną. W publicznej wersji nie ma MP4 ani prywatnych danych. |
 | 09 · Konta i domena | Na docelowej domenie sprawdź logowanie, wylogowanie, wygaśnięcie sesji oraz zmianę konta na tym samym urządzeniu. Drugie konto nie widzi danych ani materiałów pierwszego bez własnego uprawnienia. Odmowa migracji zachowuje dane lokalnie. Po zgodzie i ponowieniu przerwanej migracji każdy wpis trafia raz do właściwego konta. |
 | 09 · Synchronizacja | Na dwóch urządzeniach edytuj ten sam wpis bez sieci, osobno sprawdź edycję i usunięcie. Po połączeniu rozwiąż konflikt według uzgodnionych reguł. Oba urządzenia pokazują ten sam wynik, bez cichej utraty zmian i duplikatów. Odtwórz kopię na czystym profilu i sprawdź kolejną synchronizację. |
 

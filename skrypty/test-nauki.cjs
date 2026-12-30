@@ -12,6 +12,15 @@ L.setUnderstood(s,1,true,today);assert.equal(s.lessons[1].review.due,'2026-12-30
 assert.deepEqual(L.due(s,tomorrow),[1]);
 assert.deepEqual(L.recommend(s,D,p,2,tomorrow),{id:1,kind:'review'});
 assert.equal(L.review(s,1,true,tomorrow).due,'2027-01-02');
+const harmonogram=L.state({});
+const termin=dzien=>new Date(2027,0,dzien,12).getTime();
+L.setUnderstood(harmonogram,1,true,termin(1));
+for(const [dzien,kolejny] of [[2,5],[5,12],[12,26],[26,56],[56,86]]){
+  assert.deepEqual(L.due(harmonogram,termin(dzien-1)),[]);
+  assert.deepEqual(L.due(harmonogram,termin(dzien)),[1]);
+  assert.equal(L.review(harmonogram,1,true,termin(dzien)).due,L.day(termin(kolejny)));
+}
+assert.equal(L.review(harmonogram,1,false,termin(86)).due,L.day(termin(87)));
 assert.equal(L.review(s,1,false,tomorrow).due,'2026-12-31');
 assert.equal(s.lessons[1].understood,false);
 L.setUnderstood(s,1,true,tomorrow);assert.equal(L.counts(s,D,p,m.done).understood,1);

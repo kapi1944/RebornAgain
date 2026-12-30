@@ -57,6 +57,7 @@ body.cinema #copy,body.cinema #tabs,body.cinema .action,body.cinema .foot{displa
 .learnItem button{font-size:13px;color:#8f2d24;min-height:32px;text-align:left}
 .learnItem label{display:flex;gap:8px;align-items:flex-start;min-width:0}
 .learnItem input{accent-color:#c92e26;flex:none;width:18px;height:18px}
+.learnItem input:checked+span{text-decoration:line-through}
 .learnState{display:flex;flex-wrap:wrap;gap:8px 18px;font:14px Inter;padding:15px 0;border-bottom:1px solid #c9c4b8}
 .learnState label{display:flex;align-items:center;gap:6px}
 .learnState input{width:19px;height:19px;accent-color:#c92e26}
@@ -118,6 +119,7 @@ body.open{overflow:hidden}
  #taskText,#timeNote,.journalToolbar input,.journalToolbar select,#entryEditor input,#entryEditor select,#entryEditor textarea,#exerciseExtra input,#exerciseExtra textarea,.vbar select{font-size:16px}
 }
 @media(max-width:359px){.word{font-size:0}.word svg{width:25px}.links button{width:43px}}
+@media(max-height:400px){aside{overflow:auto}#list{overflow:visible}.hero{overflow:auto;align-items:safe flex-end}}
 </style>
 <header><div class="row"><button id="listToggle" aria-expanded="false" aria-controls="spis" aria-label="Spis rozdziałów"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg></button><div class="word"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.8"><path d="M24 2L44 36H4Z M24 10v35M10 26l14 11 14-11M15 17l9 9 9-9"/></svg>Re<b>BORN</b>A<b>GAIN</b></div></div>
 <nav class="links"><button id="learnB" aria-label="Moja nauka"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Moja nauka</span></button><button id="lessonB" aria-pressed="true" aria-label="Lekcja" class="active"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg><span>Lekcja</span></button><button id="focusB" aria-pressed="false" aria-label="Skupienie"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/></svg><span>Skupienie</span></button><button id="journalB" aria-label="Dziennik"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4"/><path d="M2 6h4"/><path d="M2 10h4"/><path d="M2 14h4"/><path d="M2 18h4"/><path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"/></svg><span>Dziennik</span></button></nav>
@@ -147,7 +149,7 @@ body.open{overflow:hidden}
 <div class="learnState" aria-label="Moje postępy w lekcji"><label><input id="understood" type="checkbox"> Rozumiem materiał</label><label><input id="applied" type="checkbox"> Wdrożyłem w praktyce</label><button id="lessonTask" class="plain">＋ Utwórz zadanie</button></div>
 <div class="action"><small>Praca własna · RebornAgain</small><h3 id="question"></h3><div class="row tagrow"><button class="primary" id="do">Rozpocznij ćwiczenie <svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></button><span class="tiny" id="mins">5 min</span></div></div>
 <div class="spread foot"><button id="done"></button><button id="next"></button></div></article></main></div>
-<section class="focus" id="focus" hidden><div class="art" id="land"><img alt=""></div><div class="area"><div><button id="back" class="quiet"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg> Wróć do lekcji</button><button id="focusSessionBadge" class="sessionBadge" hidden></button><small id="fmeta" style="margin-top:24px"></small><h2 id="fq"></h2><p id="ft"></p><div id="fields" class="frm"></div>
+<main class="focus" id="focus" hidden><div class="art" id="land"><img alt=""></div><div class="area"><div><button id="back" class="quiet"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg> Wróć do lekcji</button><button id="focusSessionBadge" class="sessionBadge" hidden></button><small id="fmeta" style="margin-top:24px"></small><h2 id="fq" tabindex="-1"></h2><p id="ft"></p><div id="fields" class="frm"></div>
 <details id="exerciseExtra"><summary>Wniosek i plan wdrożenia (opcjonalnie)</summary>
 <label>Co chcę zapamiętać?<textarea id="exInsight" rows="2" placeholder="Jedna myśl własnymi słowami"></textarea></label>
 <label>Jaki będzie mój najbliższy krok?<textarea id="exAction" rows="2" placeholder="Jedno konkretne działanie"></textarea></label>
@@ -156,7 +158,7 @@ body.open{overflow:hidden}
 <button id="exTask" class="outline">Dodaj następny krok do zadań</button></details>
 <div id="exerciseControls"><button id="completeExercise" class="primary">Oznacz ćwiczenie jako ukończone</button><button id="skipExercise" class="outline">Pomiń na teraz</button></div><div id="exerciseState" role="status"></div>
 <div class="spread" id="focusTools"><span class="save" role="status" id="saved"></span><button class="primary" id="finish">Zakończ pisanie <svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button></div></div>
-<div class="timer"><div class="choice"><button class="active" id="glass" aria-pressed="true"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 22h14"/><path d="M5 2h14"/><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"/><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/></svg> Klepsydra</button><button id="clock" aria-pressed="false"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6h4"/></svg> Zegar</button></div><button id="flip" aria-label="Obróć klepsydrę"><canvas id="sand" width="640" height="640"></canvas></button><strong id="digits">05:00</strong><span id="modeLabel" class="quiet" role="status">Dotknij klepsydry, żeby zacząć</span><div class="row"><select aria-label="Długość sesji" id="duration"><option value="10">Test 10 s</option><option value="60">1 min</option><option value="180">3 min</option><option value="300" selected>5 min</option><option value="600">10 min</option><option value="900">15 min</option><option value="1500">25 min</option></select><button id="start" class="primary">Start</button><button id="reset" aria-label="Wyzeruj zegar"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></button></div></div></div></section>
+<div class="timer"><div class="choice"><button class="active" id="glass" aria-pressed="true"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 22h14"/><path d="M5 2h14"/><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"/><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/></svg> Klepsydra</button><button id="clock" aria-pressed="false"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6h4"/></svg> Zegar</button></div><button id="flip" aria-label="Obróć klepsydrę"><canvas id="sand" width="640" height="640"></canvas></button><strong id="digits">05:00</strong><span id="modeLabel" class="quiet" role="status">Dotknij klepsydry, żeby zacząć</span><div class="row"><select aria-label="Długość sesji" id="duration"><option value="10">Test 10 s</option><option value="60">1 min</option><option value="180">3 min</option><option value="300" selected>5 min</option><option value="600">10 min</option><option value="900">15 min</option><option value="1500">25 min</option></select><button id="start" class="primary">Start</button><button id="reset" aria-label="Wyzeruj zegar"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></button></div></div></div></main>
 <dialog id="notebook" aria-label="Dziennik"><div class="spread"><small>RebornAgain · Prywatne wpisy</small><button class="close" aria-label="Zamknij"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div><h2>Dziennik</h2><p id="storage"></p><div class="journalHead"><button id="newEntry" class="primary">＋ Nowy wpis</button><span id="journalCount" class="tiny"></span></div>
 <details id="kopie"><summary>Kopie danych kursu</summary>
 <p>JSON zawiera prywatne wpisy i notatki w jawnym tekście. Zachowaj plik w bezpiecznym miejscu. Kopia nie zawiera filmów, uprawnień do folderu ani ustawień odtwarzacza.</p>
@@ -168,7 +170,7 @@ body.open{overflow:hidden}
 <label><input type="checkbox" id="potwierdzenieKopii">Rozumiem, że zastępuję dane bez łączenia i nie mogę cofnąć tej zmiany bez własnej kopii.</label>
 <div class="journalActions"><button class="primary" id="przywrocKopie" disabled>Przywróć i zastąp dane</button><button class="outline" id="anulujKopie">Anuluj</button></div>
 </div><div role="status" id="stanKopii"></div></details>
-<div id="entryEditor" hidden><label>Tytuł<input id="entryTitle" maxlength="120" placeholder="Tytuł wpisu"></label><label>Powiązana lekcja<select id="entryLesson"></select></label><label>Treść<textarea id="entryBody" maxlength="10000" rows="5"></textarea></label><label>Tagi (oddziel przecinkiem)<input id="entryTags" maxlength="180" placeholder="np. praca, muzyka"></label><div class="journalActions"><button id="saveEntry" class="primary">Zapisz wpis</button><button id="cancelEntry" class="outline">Anuluj</button></div><div id="entryStatus" role="status" class="tiny"></div></div>
+<div id="entryEditor" hidden><label>Tytuł<input id="entryTitle" maxlength="120" placeholder="Tytuł wpisu"></label><label>Powiązana lekcja<select id="entryLesson"></select></label><label>Treść<textarea id="entryBody" aria-describedby="entryStatus" maxlength="10000" rows="5"></textarea></label><label>Tagi (oddziel przecinkiem)<input id="entryTags" maxlength="180" placeholder="np. praca, muzyka"></label><div class="journalActions"><button id="saveEntry" class="primary">Zapisz wpis</button><button id="cancelEntry" class="outline">Anuluj</button></div><div id="entryStatus" role="status" class="tiny"></div></div>
 <div class="journalToolbar"><label>Szukaj<input id="journalSearch" type="search" placeholder="Treść, tytuł, tag"></label><label>Rodzaj<select id="journalKind"><option value="all">Wszystkie</option><option value="exercise">Ćwiczenia</option><option value="note">Wpisy własne</option><option value="video">Notatki wideo</option><option value="task">Zadania</option></select></label><label>Lekcja<select id="journalLesson"></select></label></div>
 <div id="journalDue" class="tiny" role="status"></div><div id="entries"></div><button id="exportMd" class="outline">Eksportuj dziennik do Markdown</button></dialog>
 <dialog id="about" aria-label="O opracowaniu"><div class="spread"><small>RebornAgain · Inner War Saga</small><button class="close" aria-label="Zamknij"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div><h2>O opracowaniu</h2><p>Paweł „Viking” Pawlak, Inner War Saga, szkolenie noworoczne z 27 grudnia 2026 r. Redakcyjne opracowanie 28 części według polskich napisów i znaczników odtwarzacza. Automatyczne napisy mogą zawierać błędy. Materiał nie obejmuje pełnej weryfikacji obrazu i dźwięku.</p><p>Pytania do pracy własnej, ilustracje i komentarze badawcze są dodatkami RebornAgain. Wyjątkiem jest formularz w lekcji 06, który parafrazuje pytania prowadzącego. Relacje o efektach są wypowiedziami ze szkolenia. Opisy wizualizacji mają charakter edukacyjny. Każdy etap można pominąć.</p><p>W zakładce Rozwinięcie znajdziesz kontekst. Noty naukowe dotyczą wybranych zagadnień, w tym dopaminy, monitorowania postępu i pracy wyobrażeniowej.</p><p>Złoty segment oznacza ręczne ukończenie ćwiczenia, czerwony wskazuje bieżącą lekcję. Obejrzenie materiału liczy się osobno. W trybie skupienia możesz pisać także bez uruchamiania minutnika.</p><p class="tiny">Grafiki koncepcyjne RebornAgain. Fonty Inter, Lora, Barlow Condensed. Ikony Lucide. Licencje w źródle pliku.</p></dialog>
@@ -180,7 +182,7 @@ body.open{overflow:hidden}
 <div class="learnActions"><label for="sessionMinutes">Czas sesji</label><select id="sessionMinutes"><option value="5">5 min</option><option value="10">10 min</option><option value="15">15 min</option><option value="25">25 min</option></select><button id="startSession" class="primary">Rozpocznij sesję</button><button id="resumeLesson" class="outline">Kontynuuj lekcję</button></div>
 <div id="activeSession" hidden><div id="sessionInfo" class="tiny"></div><div class="learnActions"><button id="returnSession" class="outline">Wróć do sesji</button><button id="finishSession" class="outline">Zakończ jako wykonaną</button><button id="cancelSession" class="plain">Anuluj</button></div></div><div id="sessionStats" class="tiny"></div><div id="exerciseFollowups" class="learnList"></div></div>
 <div class="learnCols">
-<section class="learnBlock"><h3>Powtórki</h3><div id="reviewList" class="learnList"></div><div id="recallPanel" hidden><b id="recallQuestion"></b><div class="learnActions"><button id="revealRecall" class="outline">Pokaż podsumowanie</button></div><div id="recallAnswer" hidden></div><div id="recallRating" class="learnActions" hidden><button id="recallAgain" class="outline">Jeszcze nie pamiętam</button><button id="recallKnown" class="primary">Pamiętam</button></div></div></section>
+<section class="learnBlock"><h3>Powtórki</h3><div id="reviewList" tabindex="-1" class="learnList"></div><div id="recallPanel" hidden><b id="recallQuestion"></b><div class="learnActions"><button id="revealRecall" aria-describedby="recallQuestion" class="outline">Pokaż podsumowanie</button></div><div id="recallAnswer" hidden></div><div id="recallRating" class="learnActions" hidden><button id="recallAgain" aria-describedby="recallAnswer" class="outline">Jeszcze nie pamiętam</button><button id="recallKnown" class="primary">Pamiętam</button></div></div></section>
 <section class="learnBlock"><h3>Zadania wdrożeniowe</h3><div id="taskList" class="learnList"></div><label for="taskLesson" class="tiny">Lekcja</label><select id="taskLesson"></select><label for="taskText" class="tiny">Co konkretnie zrobisz?</label><textarea id="taskText" maxlength="500" placeholder="Jeden mały, konkretny krok"></textarea><div class="learnActions"><button id="addTask" class="outline">Dodaj zadanie</button></div></section>
 </div>
 <div class="tiny">Obejrzenie, ukończenie ćwiczenia, zrozumienie i wdrożenie są niezależnymi miarami.</div>
@@ -203,13 +205,14 @@ function saved(){
     komunikat.hidden=!!db
     if(!db)komunikat.textContent=bladZapisu||offline
   }
-  $('saved').textContent=bladZapisu||(db?'Zapis lokalny w przeglądarce':offline)
+  const komunikatZapisu=bladZapisu||(db?'Zapis lokalny w przeglądarce':offline)
+  if($('saved').textContent!==komunikatZapisu)$('saved').textContent=komunikatZapisu
   $('storage').textContent=bladZapisu||(db?'Dane są przechowywane lokalnie w tej przeglądarce.':offline)
   if(przywracanie.brakOdtwarzacza)$('storage').textContent+=' Pamięć odtwarzacza jest niedostępna lub uszkodzona. Kopia może nie zawierać postępu wideo.'
 }
 function persist(){
   if(!gotowe||trwaImport||przywracanie.zablokowane||!db)return saved()
-  przywracanie.zapiszKurs(db,model).then(saved,blad=>{
+  return przywracanie.zapiszKurs(db,model).then(saved,blad=>{
     db=null
     bladZapisu=blad.message.includes('innej karcie')?'Nie zapisano zmian. '+blad.message:offline
     saved()
@@ -233,7 +236,7 @@ $('ponowOdzyskiwanie').onclick=()=>location.reload()
 window.addEventListener('pageshow',zdarzenie=>{if(zdarzenie.persisted)location.reload()})
 function fit(id,pic,quad,fx=.54,fy=.5){let e=$(id),im=e.firstElementChild;im.src=arts[pic];let paint=()=>{let w=e.clientWidth,h=e.clientHeight,k=Math.max(w/760,h/504);Object.assign(im.style,{width:1536*k+'px',left:((w-760*k)*fx-(quad%2*768+4)*k)+'px',top:((h-504*k)*fy-((quad>>1)*512+4)*k)+'px'})};e.obs?.disconnect();e.obs=new ResizeObserver(paint);e.obs.observe(e);paint()}
 const done=n=>model.done.includes(n)
-function list(center=false){let s='',prev='',term=$('filter').value.trim().toLowerCase();for(let x of D){if(![x.short,x.title,x.summary,x.detail,x.question,pad(x.id)].join(' ').toLowerCase().includes(term))continue;if(prev!==x.group){s+='<small>'+x.group+'</small>';prev=x.group}s+='<button data-id="'+x.id+'" class="'+(x===c?'sel':'')+'" '+(x===c?'aria-current="page"':'')+'><span class="num">'+(done(x.id)?'<svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>':pad(x.id))+'</span><span>'+x.short+(done(x.id)?'<span class="watchedTag">Ćwiczenie ukończone</span>':'')+(proData[x.id]?.watched?'<span class="watchedTag">Obejrzano</span>':'')+'</span><span class="num time">'+mm(Math.round((x.end??7499)-x.start))+'</span></button>'}$('list').innerHTML=s||'<p style="padding:20px">Brak wyników</p>';if(center){let l=$('list'),el=l.querySelector('.sel');if(el)l.scrollTop=Math.max(0,c.id<=5?0:el.getBoundingClientRect().top-l.getBoundingClientRect().top+l.scrollTop-l.clientHeight*.38)}}
+function list(center=false){let s='',prev='',term=$('filter').value.trim().toLowerCase();for(let x of D){if(![x.group,x.short,x.title,x.summary,x.detail,x.question,x.task,pad(x.id)].join(' ').toLowerCase().includes(term))continue;if(prev!==x.group){s+='<small>'+x.group+'</small>';prev=x.group}s+='<button data-id="'+x.id+'" class="'+(x===c?'sel':'')+'" '+(x===c?'aria-current="page"':'')+'><span class="num">'+(done(x.id)?'<svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>':pad(x.id))+'</span><span>'+x.short+(done(x.id)?'<span class="watchedTag">Ćwiczenie ukończone</span>':'')+(proData[x.id]?.watched?'<span class="watchedTag">Obejrzano</span>':'')+'</span><span class="num time">'+mm(Math.round((x.end??7499)-x.start))+'</span></button>'}$('list').innerHTML=s||'<p style="padding:20px">Brak wyników</p>';if(center){let l=$('list'),el=l.querySelector('.sel');if(el)l.scrollTop=Math.max(0,c.id<=5?0:el.getBoundingClientRect().top-l.getBoundingClientRect().top+l.scrollTop-l.clientHeight*.38)}}
 function refresh(center){updateLessonLearning();let n=model.done.length;$('score').textContent=n+' / 28';$('stat').textContent='Ukończono '+Math.round(n/28*100)+'% ćwiczeń';$('mobilebar').innerHTML=$('progress').innerHTML=D.map(x=>'<i class="'+(done(x.id)?'done ':'')+(x===c?'now':'')+'"></i>').join('');$('done').innerHTML=done(c.id)?'<svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg> Ukończono · cofnij':'<svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/></svg> Oznacz ćwiczenie jako ukończone';$('next').innerHTML=c.id===28?'Początek kursu <svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>':'Dalej · '+pad(c.id+1)+' <svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>';list(center)}
 function show(n,save=true,play=false){if(!D[n-1])return;leaveCinema();c=D[n-1];model.current=n;if(save)persist();saved();ustawSpis(false);$('filter').value='';$('meta').textContent='Inner War Saga  /  '+pad(n)+' z 28';$('title').textContent=c.short;$('range').textContent=span(c.start,c.end);$('question').textContent=c.question;let [a,b,x,y]=n===5||[9,11,24].includes(n)?[1,2,.56,.52]:[3,8,15,16,25].includes(n)?[0,2,.65,.38]:[4,6,7,10,12,14,22].includes(n)?[1,0,.62,.48]:[17,18,19,20,21,23].includes(n)?[0,3,.54,.5]:[0,0,.82,.39];fit('photo',a,b,x,y);refresh(true);textTab(0);video(false,play?{play:true}:undefined);window.scrollTo(0,0);if(save&&!play)$('title').focus({preventScroll:true})}
 const prompts=['Co konkretnie nie wyszło w minionym roku? Zapisz fakty bez oceniania siebie.','Jaki jeden wniosek wyciągasz z tej sytuacji?','Co dostrzegasz lub potrafisz dzięki temu doświadczeniu? Możesz zostawić to pole puste.','Co zrobisz samodzielnie, a gdzie potrzebujesz czyjejś pomocy?','Jaką osobą chcesz się stać? Wybierz od jednego do trzech słów.']
@@ -262,8 +265,12 @@ document.addEventListener('keydown',zdarzenie=>{if(zdarzenie.key==='Escape'&&doc
 matchMedia('(max-width:1150px)').addEventListener('change',()=>ustawSpis(false))
 $('done').onclick=()=>{if(done(c.id))model.done=model.done.filter(n=>n!==c.id);else model.done.push(c.id);JOURNAL.touch(model,c.id);refresh();persist()};$('next').onclick=()=>show(c.id%28+1)
 document.querySelectorAll('dialog .close').forEach(el=>el.onclick=()=>el.closest('dialog').close());$('info').onclick=()=>$('about').showModal()
-function focusMode(v){mode=v;if(v){vid.pause();quiet()}$('app').hidden=v;$('focus').hidden=!v;$('lessonB').classList.toggle('active',!v);$('focusB').classList.toggle('active',v);$('lessonB').setAttribute('aria-pressed',String(!v));$('focusB').setAttribute('aria-pressed',String(v));window.scrollTo(0,0);if(!v){if(running||turning)pause();refresh(true);return}
-fit('land',0,0,.8,.42);$('fmeta').textContent='Praca własna / '+pad(c.id)+' · '+c.short;$('fq').textContent=c.question;$('ft').textContent=c.task;$('fields').innerHTML='';(c.id===6?prompts:['Twoja odpowiedź']).forEach((q,i)=>{let l=document.createElement('label'),inp=document.createElement('textarea');l.textContent=c.id===6?(i+1)+'. '+q:'';inp.rows=c.id===6?2:5;inp.setAttribute('aria-label',q);inp.placeholder='Zapisz myśl…';inp.value=(c.id===6?model.form[i]:model.notes[c.id])||'';inp.oninput=()=>{if(c.id===6)model.form[i]=inp.value;else model.notes[c.id]=inp.value;JOURNAL.touch(model,c.id);persist();renderExerciseStatus()};l.append(inp);$('fields').append(l)});renderExercise();saved();render()}
+let powrotZCwiczenia
+function focusMode(v){
+if(mode===v)return
+mode=v
+if(v){powrotZCwiczenia=document.activeElement;vid.pause();quiet()}$('app').hidden=v;$('focus').hidden=!v;$('lessonB').classList.toggle('active',!v);$('focusB').classList.toggle('active',v);$('lessonB').setAttribute('aria-pressed',String(!v));$('focusB').setAttribute('aria-pressed',String(v));window.scrollTo(0,0);if(!v){if(running||turning)pause();refresh(true);powrotZCwiczenia?.focus();return}
+fit('land',0,0,.8,.42);$('fmeta').textContent='Praca własna / '+pad(c.id)+' · '+c.short;$('fq').textContent=c.question;$('ft').textContent=c.task;$('fields').innerHTML='';(c.id===6?prompts:['Twoja odpowiedź']).forEach((q,i)=>{let l=document.createElement('label'),inp=document.createElement('textarea');l.textContent=c.id===6?(i+1)+'. '+q:'';inp.rows=c.id===6?2:5;inp.setAttribute('aria-label',q);inp.placeholder='Zapisz myśl…';inp.value=(c.id===6?model.form[i]:model.notes[c.id])||'';inp.oninput=()=>{if(c.id===6)model.form[i]=inp.value;else model.notes[c.id]=inp.value;JOURNAL.touch(model,c.id);persist();renderExerciseStatus()};l.append(inp);$('fields').append(l)});renderExercise();saved();render();$('fq').focus()}
 $('do').onclick=$('focusB').onclick=()=>focusMode(true);$('lessonB').onclick=$('finish').onclick=$('back').onclick=()=>focusMode(false)
 $('journalB').onclick=()=>{vid.pause();savePlayback();renderJournal();if(!$('notebook').open)$('notebook').showModal()}
 let podglad=null, odczyt=0
@@ -271,6 +278,7 @@ function wyczyscKopie(komunikat=''){
   odczyt++
   podglad=null
   $('plikKopii').value=''
+  if($('podgladKopii').contains(document.activeElement))$('plikKopii').focus()
   $('podgladKopii').hidden=true
   $('potwierdzenieKopii').checked=false
   $('przywrocKopie').disabled=true
@@ -342,7 +350,7 @@ $('przywrocKopie').onclick=async()=>{
   try{
     await przywracanie.zastap(db,stan,odtwarzacz)
   }catch(blad){wyczyscKopie(blad.message);return}
-  finally{trwaImport=false;$('notebook').inert=false}
+  finally{trwaImport=false;$('notebook').inert=false;$('plikKopii').focus()}
   activeMedia=null
   previousSample=null
   model=stan
@@ -654,7 +662,8 @@ function renderExerciseStatus(){
 const e=JOURNAL.state(model).exercises[c.id],has=JOURNAL.hasResponse(model,c.id,prompts)
 $('completeExercise').disabled=done(c.id)||!has;$('completeExercise').textContent=done(c.id)?'Ćwiczenie ukończone':'Oznacz ćwiczenie jako ukończone'
 $('skipExercise').disabled=done(c.id);$('exTask').disabled=!e?.action?.trim()
-$('exerciseState').textContent=done(c.id)?'Ukończone. Możesz nadal edytować odpowiedzi.':e?.skipped?'Pominięte na teraz — wróć, kiedy chcesz.':has?'Szkic ćwiczenia. Możesz dalej edytować odpowiedź.':'Odpowiedz na pytanie lub zapisz wniosek. Ćwiczenie bez wpisu możesz oznaczyć jako ukończone w widoku lekcji.'
+const opisStanu=done(c.id)?'Ukończone. Możesz nadal edytować odpowiedzi.':e?.skipped?'Pominięte na teraz — wróć, kiedy chcesz.':has?'Szkic ćwiczenia. Możesz dalej edytować odpowiedź.':'Odpowiedz na pytanie lub zapisz wniosek. Ćwiczenie bez wpisu możesz oznaczyć jako ukończone w widoku lekcji.'
+if($('exerciseState').textContent!==opisStanu)$('exerciseState').textContent=opisStanu
 }
 function renderExercise(){
 const e=JOURNAL.state(model).exercises[c.id]
@@ -662,19 +671,30 @@ for(const [key,id] of Object.entries(journalFields))$(id).value=e?.[key]||''
 $('exerciseExtra').open=!!(e?.insight||e?.action||e?.due||e?.result);renderExerciseStatus()
 }
 for(const [field,id] of Object.entries(journalFields))$(id).oninput=e=>{JOURNAL.update(model,c.id,field,e.target.value);persist();renderExerciseStatus()}
-$('completeExercise').onclick=()=>{if(JOURNAL.finish(model,c.id,prompts)){persist();renderExerciseStatus()}}
-$('skipExercise').onclick=()=>{JOURNAL.skip(model,c.id);persist();focusMode(false)}
+$('completeExercise').onclick=()=>{if(JOURNAL.finish(model,c.id,prompts)){persist();renderExerciseStatus();$('finish').focus()}}
+$('skipExercise').onclick=async()=>{
+  const lekcja=c
+  JOURNAL.skip(model,lekcja.id)
+  await persist()
+  if(mode&&c===lekcja)focusMode(false)
+}
 $('exTask').onclick=()=>{const r=JOURNAL.taskFromAction(model,c.id,LEARN.state(model).tasks,()=>globalThis.crypto?.randomUUID?.()||Date.now()+'-'+Math.random());if(r){persist();$('exerciseState').textContent=r.created?'Zadanie dodane do Mojej nauki.':'Ten krok jest już na liście zadań.'}}
 let editingEntry=null
 $('entryLesson').replaceChildren(new Option('Wpis ogólny',''),...D.map(x=>new Option(pad(x.id)+' · '+x.short,String(x.id))))
 $('journalLesson').replaceChildren(new Option('Wszystkie','all'),new Option('Wpisy ogólne','none'),...D.map(x=>new Option(pad(x.id)+' · '+x.short,String(x.id))))
 function journalRows(){return JOURNAL.records(model,D,proData,prompts,LEARN.state(model).tasks)}
 function showEntry(entry){
+if(!$('entryEditor').hidden){
+  $('entryStatus').textContent='Najpierw zapisz wpis lub anuluj jego edycję.'
+  $('entryBody').focus()
+  return
+}
 editingEntry=entry?.id||null;$('entryTitle').value=entry?.title||'';$('entryBody').value=entry?.body||'';$('entryTags').value=entry?.tags?.join(', ')||'';$('entryLesson').value=entry?.lesson?String(entry.lesson):'';$('entryEditor').hidden=false;$('entryStatus').textContent='';$('entryTitle').focus()
 }
 $('newEntry').onclick=()=>showEntry()
-$('cancelEntry').onclick=()=>{$('entryEditor').hidden=true;editingEntry=null}
-$('saveEntry').onclick=()=>{const r=JOURNAL.saveEntry(model,{id:editingEntry,title:$('entryTitle').value,body:$('entryBody').value,tags:$('entryTags').value,lesson:+$('entryLesson').value||null});if(!r){$('entryStatus').textContent='Wpisz treść notatki.';return}persist();$('entryEditor').hidden=true;editingEntry=null;renderJournal()}
+function zamknijEdycje(){$('entryEditor').hidden=true;editingEntry=null;$('newEntry').focus()}
+$('cancelEntry').onclick=zamknijEdycje
+$('saveEntry').onclick=()=>{const r=JOURNAL.saveEntry(model,{id:editingEntry,title:$('entryTitle').value,body:$('entryBody').value,tags:$('entryTags').value,lesson:+$('entryLesson').value||null});if(!r){$('entryStatus').textContent='Wpisz treść notatki.';$('entryBody').focus();return}persist();zamknijEdycje();renderJournal()}
 for(const id of ['journalSearch','journalKind','journalLesson'])$(id).addEventListener(id==='journalSearch'?'input':'change',renderJournal)
 function journalGo(id,practice){$('notebook').close();if(mode)focusMode(false);show(id);if(practice)focusMode(true)}
 function renderJournal(){
@@ -687,7 +707,7 @@ row.className='journalEntry';type.className='journalType';type.textContent=JOURN
 meta.textContent=[x.kind==='exercise'?(x.done?'Ukończone':x.skipped?'Pominięte':'Szkic'):x.kind==='task'?(x.done?'Wykonane':'Do wykonania'):'',x.kind==='video'&&Number.isFinite(x.at)?fmt(x.at):'',x.updated?new Date(x.updated).toLocaleString('pl-PL'):'',...(x.tags||[])].filter(Boolean).join(' · ')
 actions.className='journalActions'
 const button=(text,fn)=>{const b=document.createElement('button');b.textContent=text;b.onclick=fn;actions.append(b)}
-if(x.kind==='note'){button('Edytuj',()=>showEntry(x));button('Usuń',()=>{if(confirm('Usunąć ten prywatny wpis?')){JOURNAL.removeEntry(model,x.id);if(editingEntry===x.id)$('cancelEntry').click();persist();renderJournal()}})}
+if(x.kind==='note'){button('Edytuj',()=>showEntry(x));button('Usuń',()=>{if(confirm('Usunąć ten prywatny wpis?')){JOURNAL.removeEntry(model,x.id);if(editingEntry===x.id)zamknijEdycje();persist();renderJournal();$('newEntry').focus()}})}
 if(x.lesson)button(x.kind==='exercise'?'Wróć do ćwiczenia':'Otwórz lekcję',()=>journalGo(x.lesson,x.kind==='exercise'))
 row.append(type,h,p,meta,actions);list.append(row)
 }
@@ -712,7 +732,7 @@ function learningChanged(){persist();updateLessonLearning();if($('learnDash').op
 $('understood').onchange=e=>{LEARN.setUnderstood(study(),c.id,e.target.checked);learningChanged()}
 $('applied').onchange=e=>{LEARN.lesson(study(),c.id).applied=e.target.checked;learningChanged()}
 function openLearning(task=false){
-if(mode)focusMode(false);vid.pause();savePlayback();recallId=null;$('recallPanel').hidden=true
+vid.pause();savePlayback();recallId=null;$('recallPanel').hidden=true
 $('taskLesson').value=String(c.id);$('taskText').value=task?c.task:''
 renderLearning();if(!$('learnDash').open)$('learnDash').showModal()
 if(task)$('taskText').focus()
@@ -747,7 +767,7 @@ for(const id of due){const row=document.createElement('div'),label=document.crea
 if(!due.length){const future=Object.entries(s.lessons).filter(([,v])=>v.review?.due).sort((a,b)=>a[1].review.due.localeCompare(b[1].review.due))[0];if(future){const t=document.createElement('div');t.className='tiny';t.textContent='Najbliższa: '+future[1].review.due;reviews.append(t)}}
 const box=$('taskList');box.replaceChildren()
 if(!s.tasks.length)box.textContent='Brak dodanych zadań.'
-for(const t of s.tasks){const row=document.createElement('div'),label=document.createElement('label'),chk=document.createElement('input'),txt=document.createElement('span'),b=document.createElement('button');row.className='learnItem';chk.type='checkbox';chk.checked=!!t.done;txt.textContent=pad(t.lesson)+' · '+t.text;if(t.done)txt.style.textDecoration='line-through';chk.onchange=()=>{t.done=chk.checked;learningChanged()};label.append(chk,txt);b.textContent='Usuń';b.onclick=()=>{if(confirm('Usunąć to zadanie?')){s.tasks=s.tasks.filter(x=>x.id!==t.id);learningChanged()}};row.append(label,b);box.append(row)}
+for(const t of s.tasks){const row=document.createElement('div'),label=document.createElement('label'),chk=document.createElement('input'),txt=document.createElement('span'),b=document.createElement('button');row.className='learnItem';chk.type='checkbox';chk.checked=!!t.done;txt.textContent=pad(t.lesson)+' · '+t.text;chk.onchange=()=>{t.done=chk.checked;persist()};label.append(chk,txt);b.textContent='Usuń';b.onclick=()=>{if(confirm('Usunąć to zadanie?')){s.tasks=s.tasks.filter(x=>x.id!==t.id);learningChanged();$('taskText').focus()}};row.append(label,b);box.append(row)}
 }
 function openRecall(id){
 const x=chapter(id);if(!x)return
@@ -755,16 +775,22 @@ recallId=id;$('recallPanel').hidden=false;$('recallQuestion').textContent='Co pa
 $('revealRecall').focus();$('recallPanel').scrollIntoView({block:'nearest'})
 }
 $('revealRecall').onclick=()=>{$('recallAnswer').hidden=false;$('recallRating').hidden=false;$('revealRecall').hidden=true;$('recallAgain').focus()}
-function rateRecall(known){if(!recallId)return;LEARN.review(study(),recallId,known);recallId=null;$('recallPanel').hidden=true;learningChanged()}
+function rateRecall(known){if(!recallId)return;LEARN.review(study(),recallId,known);recallId=null;$('recallPanel').hidden=true;learningChanged();$('reviewList').focus()}
 $('recallAgain').onclick=()=>rateRecall(false);$('recallKnown').onclick=()=>rateRecall(true)
 $('taskLesson').replaceChildren(...D.map(x=>new Option(pad(x.id)+' · '+x.short,String(x.id))))
 $('addTask').onclick=()=>{const text=$('taskText').value.trim(),id=+$('taskLesson').value;if(!text||!chapter(id))return;study().tasks.push({id:globalThis.crypto?.randomUUID?.()||Date.now()+'-'+Math.random(),lesson:id,text,done:false});$('taskText').value='';learningChanged()}
 $('sessionMinutes').onchange=e=>{study().minutes=+e.target.value;learningChanged()}
 function runSession(plan){if(plan.kind==='review')openRecall(plan.id);else goLesson(plan.id,plan.kind==='practice',plan.minutes)}
 $('startSession').onclick=()=>{const s=study(),plan=kolejnyKrok(),a=LEARN.begin(s,plan,s.minutes);if(a){learningChanged();runSession(a)}}
-$('returnSession').onclick=()=>{if(study().active)runSession(study().active)}
-$('finishSession').onclick=()=>{LEARN.finish(study());learningChanged()}
-$('cancelSession').onclick=()=>{study().active=null;learningChanged()}
+$('returnSession').onclick=()=>{
+  const sesja=study().active
+  if(!sesja)return
+  if(mode&&sesja.kind==='practice'&&sesja.id===c.id)$('learnDash').close()
+  else runSession(sesja)
+}
+$('finishSession').onclick=()=>{LEARN.finish(study());learningChanged();$('sessionMinutes').focus()}
+$('cancelSession').onclick=()=>{study().active=null;learningChanged();$('sessionMinutes').focus()}
+$('learnDash').onclose=()=>{if(document.activeElement===document.body||$('learnDash').contains(document.activeElement))$('learnB').focus()}
 $('resumeLesson').onclick=()=>goLesson(c.id)
 $('learnB').onclick=()=>openLearning();$('lessonTask').onclick=()=>openLearning(true)
 const g=$('sand').getContext('2d'),pi=Math.PI,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -804,7 +830,7 @@ if(turning){let u=Math.min(1,(now-t0)/820);angle=pi*(u*u*(3-2*u)-1);if(u>=1){tur
 if(running){left=Math.max(0,until-Date.now());if(!left)running=false}
 if(!turning&&left===total&&!running)angle=-pi
 let label=turning?'Obrót…':running?'Pauza':left===0?'Od nowa':left===total?'Start':'Wznów'
-$('digits').hidden=!!display;$('digits').textContent=mm(Math.ceil(left/1000));$('start').textContent=label;$('flip').setAttribute('aria-label',label+' · '+$('digits').textContent);$('duration').disabled=running||turning;$('start').disabled=turning;const opisTrybu=turning?'Obrót klepsydry':running?'Odliczanie trwa':!left?'Czas minął. Możesz dokończyć wpis.':left!==total?'Odliczanie wstrzymane':display?'Dotknij zegara, żeby zacząć':'Dotknij klepsydry, żeby zacząć';if($('modeLabel').textContent!==opisTrybu)$('modeLabel').textContent=opisTrybu;draw(left/total,angle,now);if(running||turning)raf=requestAnimationFrame(render)}
+$('digits').hidden=!!display;$('digits').textContent=mm(Math.ceil(left/1000));$('start').textContent=label;$('flip').setAttribute('aria-label',label+' · '+$('digits').textContent);$('duration').disabled=running||turning;$('start').setAttribute('aria-disabled',String(turning));const opisTrybu=turning?'Obrót klepsydry':running?'Odliczanie trwa':!left?'Czas minął. Możesz dokończyć wpis.':left!==total?'Odliczanie wstrzymane':display?'Dotknij zegara, żeby zacząć':'Dotknij klepsydry, żeby zacząć';if($('modeLabel').textContent!==opisTrybu)$('modeLabel').textContent=opisTrybu;draw(left/total,angle,now);if(running||turning)raf=requestAnimationFrame(render)}
 init()
 </script><!-- ISC License
 

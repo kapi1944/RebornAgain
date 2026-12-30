@@ -1,25 +1,12 @@
 const sprawdz = require('node:assert/strict');
 const pliki = require('node:fs');
 const sciezka = require('node:path');
-const http = require('node:http');
+const uruchomSerwer = require('./serwer-testowy.cjs');
 const { chromium: silnik } = require('playwright');
 
 const katalog = process.argv[2] || sciezka.join(__dirname, '../docs');
 const kanal = process.argv[3] || 'chrome';
 const klucz = 'RebornAgain_playback_v1';
-
-function uruchomSerwer() {
-  const zasoby = new Map();
-  for (const nazwa of ['index.html', 'media.json', 'player-pro.js', 'learning.js', 'journal.js', 'backup.js', 'przywracanie.js']) {
-    zasoby.set('/' + nazwa, pliki.readFileSync(sciezka.join(katalog, nazwa)));
-  }
-  return http.createServer((zadanie, odpowiedz) => {
-    const adres = zadanie.url === '/' ? '/index.html' : zadanie.url;
-    if (zadanie.method !== 'GET' || !zasoby.has(adres)) return odpowiedz.writeHead(404).end();
-    const typ = adres.endsWith('.html') ? 'text/html' : adres.endsWith('.js') ? 'text/javascript' : 'application/json';
-    odpowiedz.writeHead(200, { 'Content-Type': typ + '; charset=utf-8' }).end(zasoby.get(adres));
-  }).listen(0, '127.0.0.1');
-}
 
 async function stan(karta, przerwijZapis = false) {
   return karta.evaluate(async ({ klucz, przerwijZapis }) => {
@@ -227,7 +214,7 @@ async function testuj(profil, adres) {
 }
 
 (async () => {
-  const serwer = uruchomSerwer();
+  const serwer = uruchomSerwer(katalog);
   let przegladarka;
   try {
     await require('node:events').once(serwer, 'listening');
